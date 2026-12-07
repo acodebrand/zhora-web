@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZHORA Energy | Bebida energética de Fresa, Kiwi, Cereza y Piña</title>
+  <meta name="description" content="ZHORA エネルギー, la bebida energética con personalidad: 4 sabores coleccionables (Fresa, Kiwi, Cereza y Piña) en lata de 355 ml. Pide en línea desde $35 y confirma por WhatsApp. Envío gratis desde $499.">
+  <meta name="keywords" content="bebida energética, energizante, ZHORA, sabor fresa, sabor kiwi, sabor cereza, sabor piña, lata 355 ml, edición coleccionable, anime, comprar en línea, México">
+  <meta name="theme-color" content="#4d062e">
+  <meta property="og:title" content="ZHORA Energy">
+  <meta property="og:description" content="Energía con personalidad. 4 sabores coleccionables desde $35.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="assets/img/logo-zhora.jpg">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "ZHORA Energy",
+    "description": "Bebida energética en lata de 355 ml. Sabores Fresa, Kiwi, Cereza y Piña.",
+    "brand": { "@type": "Brand", "name": "ZHORA" },
+    "image": "assets/img/logo-zhora.jpg",
+    "offers": { "@type": "AggregateOffer", "priceCurrency": "MXN", "lowPrice": "35", "highPrice": "359", "offerCount": "12", "availability": "https://schema.org/InStock" }
+  }
+  </script>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <img src="assets/img/logo-zhora.webp" alt="" width="602" height="301" class="loader__logo">
+    <div class="loader__bar"><span id="loader-bar"></span></div>
+    <p class="loader__txt"><span id="loader-pct">0</span>% · cargando energía</p>
+  </div>
+
+  <canvas id="escena" class="escena" aria-hidden="true"></canvas>
+  <div class="fondo" aria-hidden="true">
+    <div class="fondo__brillo"></div>
+    <div class="fondo__grano"></div>
+  </div>
+
+  <header class="header" id="header">
+    <span class="progreso" id="progreso-scroll" aria-hidden="true"></span>
+    <a href="#inicio" class="header__logo" aria-label="ZHORA, ir al inicio">
+      <img src="assets/img/logo-zhora.webp" alt="ZHORA エネルギー" width="602" height="301">
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#energia">Energía</a></li>
+        <li><a href="#nutricion">Nutrición</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__acciones">
+      <button class="btn-sonido" type="button" id="btn-sonido" aria-pressed="false" aria-label="Encender sonido">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="onda" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tache" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="btn-carrito" type="button" data-cart-open aria-controls="cart-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="sr-only">Abrir carrito</span>
+        <span class="btn-carrito__count" id="cart-count" hidden>0</span>
+      </button>
+      <button class="btn-menu" type="button" id="btn-menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span class="sr-only">Menú</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <p class="hero__kana" aria-hidden="true">エネルギー</p>
+      <p class="hero__badge"><span>Nuevo</span> Edición coleccionable · 4 personajes</p>
+      <h1 class="hero__titulo" id="hero-titulo">
+        <span class="hero__big" aria-hidden="true">ZHORA</span>
+        <span class="sr-only">ZHORA Energy, bebida energética</span>
+      </h1>
+      <div class="hero__ui">
+        <button class="flecha flecha--izq" type="button" id="prev" aria-label="Sabor anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="pedestal" aria-live="polite">
+          <p class="pedestal__jp" id="sabor-jp">イチゴ</p>
+          <p class="pedestal__nombre" id="sabor-nombre">Fresa</p>
+          <p class="pedestal__lema" id="sabor-lema">Dulce, pero con golpe.</p>
+        </div>
+        <button class="flecha flecha--der" type="button" id="next" aria-label="Sabor siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="hero__cta">
+        <a class="btn btn--crema" href="#tienda" id="hero-comprar">Pide la tuya <span id="hero-precio">desde $35</span></a>
+        <a class="btn btn--linea" href="#energia">¿Qué tiene?</a>
+      </div>
+      <ol class="dots" id="dots" aria-label="Elegir sabor"></ol>
+      <p class="hero__scroll" aria-hidden="true"><span></span>Baja</p>
+    </section>
+
+    <div class="cinta" role="region" aria-label="Beneficios de ZHORA">
+      <ul class="cinta__pista"><li>Nuevo</li><li>4 sabores coleccionables</li><li>103 mg de cafeína</li><li>0 g de grasa</li><li>Lata de 355 ml</li><li>Envío gratis desde $499</li><li>Pide por WhatsApp</li></ul>
+      <ul class="cinta__pista" aria-hidden="true"><li>Nuevo</li><li>4 sabores coleccionables</li><li>103 mg de cafeína</li><li>0 g de grasa</li><li>Lata de 355 ml</li><li>Envío gratis desde $499</li><li>Pide por WhatsApp</li></ul>
+    </div>
+
+    <section class="historia" id="energia" aria-labelledby="historia-titulo">
+      <h2 class="sr-only" id="historia-titulo">Lo que tiene cada lata</h2>
+      <div class="historia__pin">
+        <article class="paso" data-paso="0">
+          <p class="paso__num"><span class="contar" data-to="103">0</span><small>mg</small></p>
+          <h3 class="paso__titulo">Cafeína que sí se siente.</h3>
+          <p class="paso__txt">103 mg en cada lata (29 mg por cada 100 ml). Energía al instante para la clase, el gym o el final de semestre.</p>
+        </article>
+        <article class="paso" data-paso="1">
+          <p class="paso__num"><span class="contar" data-to="0">0</span><small>g</small></p>
+          <h3 class="paso__titulo">Cero grasa. Puro sabor.</h3>
+          <p class="paso__txt">0 g de grasas, 0 g de grasas saturadas y 0 g de proteína. Nada que te haga sentir pesado, solo energía.</p>
+        </article>
+        <article class="paso" data-paso="2">
+          <p class="paso__num"><span class="contar" data-to="355">0</span><small>ml</small></p>
+          <h3 class="paso__titulo">La medida exacta.</h3>
+          <p class="paso__txt">Lata de 355 ml: ligera, fría y fácil de llevar en la mochila. 70 kcal en total.</p>
+        </article>
+        <ul class="historia__barra" aria-hidden="true"><li></li><li></li><li></li></ul>
+      </div>
+    </section>
+
+    <section class="sabores" id="sabores" aria-labelledby="sabores-titulo">
+      <div class="sabores__head">
+        <p class="eyebrow">Edición coleccionable · 4 personajes</p>
+        <h2 class="titulo" id="sabores-titulo">Escoge a tu <em>compa</em> de energía.</h2>
+        <p class="sabores__txt">Cada lata trae a su propio personaje. Junta los 4 y arma tu colección.</p>
+      </div>
+      <ul class="sabores__lista" id="sabores-lista"></ul>
+    </section>
+
+    <section class="nutricion" id="nutricion" aria-labelledby="nutri-titulo">
+      <div class="nutricion__texto">
+        <p class="eyebrow">Sin letras chiquitas</p>
+        <h2 class="titulo" id="nutri-titulo">Lo que hay en <em>tu lata</em>.</h2>
+        <p>Datos tomados de la etiqueta. Son iguales en los 4 sabores.</p>
+        <div class="sellos sellos--grandes" aria-label="Sellos de advertencia">
+          <span class="sello"><b>EXCESO</b> AZÚCARES</span>
+          <span class="sello"><b>EXCESO</b> CALORÍAS</span>
+        </div>
+        <p class="leyenda">CONTIENE CAFEÍNA, EVITAR EN NIÑOS</p>
+      </div>
+      <div class="tabla-nutri">
+        <table>
+          <caption>Información nutrimental · porción de 100 ml · 3.55 porciones por envase</caption>
+          <thead>
+            <tr><th scope="col">Cantidad</th><th scope="col">Por 100 ml</th><th scope="col">Por lata (355 ml)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Contenido energético</th><td>19.6 kcal</td><td>69.6 kcal</td></tr>
+            <tr><th scope="row">Proteínas</th><td>0 g</td><td>0 g</td></tr>
+            <tr><th scope="row">Carbohidratos disponibles</th><td>4.9 g</td><td>17.4 g</td></tr>
+            <tr><th scope="row">Azúcares</th><td>4.9 g</td><td>17.4 g</td></tr>
+            <tr><th scope="row">Fibra dietética</th><td>0 g</td><td>0 g</td></tr>
+            <tr><th scope="row">Grasas</th><td>0 g</td><td>0 g</td></tr>
+            <tr><th scope="row">Grasas saturadas</th><td>0 g</td><td>0 g</td></tr>
+            <tr><th scope="row">Cafeína</th><td>29 mg</td><td>103 mg</td></tr>
+            <tr><th scope="row">Vitaminas y minerales</th><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tienda" id="tienda" aria-labelledby="tienda-titulo">
+      <div class="tienda__head">
+        <p class="eyebrow">Tienda en línea</p>
+        <h2 class="titulo" id="tienda-titulo">Arma tu <em>pack</em>.</h2>
+        <p class="tienda__txt">Entre más latas, menos pagas por cada una. Pagas al recibir o por transferencia y confirmas por WhatsApp en un minuto.</p>
+        <div class="filtros" role="group" aria-label="Filtrar por sabor" id="filtros">
+          <button type="button" class="chip is-on" data-filtro="todos" aria-pressed="true">Todos</button>
+        </div>
+      </div>
+      <ul class="productos" id="productos" aria-live="polite"></ul>
+      <ul class="beneficios">
+        <li><strong>Envío gratis</strong> desde $499</li>
+        <li><strong>Pago seguro</strong> al recibir o transferencia</li>
+        <li><strong>Atención</strong> directa por WhatsApp</li>
+        <li><strong>Cupón</strong> ZHORA10 en tu primera compra</li>
+      </ul>
+    </section>
+
+    <section class="desfile" aria-hidden="true">
+      <p class="desfile__txt">Energía <span>エネルギー</span> sin pausa.</p>
+    </section>
+
+    <section class="faq" id="preguntas" aria-labelledby="faq-titulo">
+      <h2 class="titulo" id="faq-titulo">Preguntas frecuentes</h2>
+      <div class="faq__lista">
+        <details>
+          <summary>¿Cuánta cafeína tiene una lata?</summary>
+          <p>103 mg por lata de 355 ml (29 mg por cada 100 ml), parecido a una taza de café. No recomendamos más de 2 latas al día.</p>
+        </details>
+        <details>
+          <summary>¿Cuánta azúcar tiene?</summary>
+          <p>4.9 g por cada 100 ml, o sea 17.4 g por lata. Por eso lleva los sellos «Exceso azúcares» y «Exceso calorías», como pide la norma mexicana NOM-051.</p>
+        </details>
+        <details>
+          <summary>¿Los 4 sabores tienen lo mismo?</summary>
+          <p>Sí. Fresa, Kiwi, Cereza y Piña tienen la misma información nutrimental; solo cambia el sabor y el personaje de la lata.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pago mi pedido?</summary>
+          <p>Armas tu carrito, llenas tus datos y te mandamos a WhatsApp con el pedido ya escrito. Ahí te confirmamos y pagas por transferencia o en efectivo al recibir.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta el envío y cuánto tarda?</summary>
+          <p>$79 en la zona metropolitana, gratis en compras desde $499. Llega de 1 a 3 días hábiles. También puedes recoger sin costo.</p>
+        </details>
+        <details>
+          <summary>¿La pueden tomar menores de edad?</summary>
+          <p>No. Por su cafeína no se recomienda en niños, embarazadas, personas en lactancia ni personas sensibles a la cafeína.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar o cancelar mi pedido?</summary>
+          <p>Sí, mientras no haya salido a entrega. Escríbenos al mismo WhatsApp con tu número de pedido (empieza con ZH-).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contacto__caja">
+        <h2 class="titulo" id="contacto-titulo">Únete al <em>club</em> ZHORA.</h2>
+        <p>Lanzamientos, sabores nuevos y descuentos antes que nadie.</p>
+        <form class="boletin" id="boletin" novalidate>
+          <label class="sr-only" for="boletin-correo">Tu correo</label>
+          <input id="boletin-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          <button class="btn btn--crema" type="submit">Unirme</button>
+          <p class="boletin__msg" id="boletin-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="contacto__datos">
+        <a class="btn btn--wa" id="btn-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <p>Lunes a sábado · 10:00 a 20:00</p>
+        <p>Ciudad de México</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="sellos" aria-label="Leyendas de advertencia">
+      <span class="sello"><b>EXCESO</b> AZÚCARES</span>
+      <span class="sello"><b>EXCESO</b> CALORÍAS</span>
+      <span class="leyenda">CONTIENE CAFEÍNA, EVITAR EN NIÑOS</span>
+    </div>
+    <img src="assets/img/logo-zhora.webp" alt="ZHORA エネルギー" width="602" height="301" class="footer__logo" loading="lazy">
+    <nav aria-label="Pie de página" class="footer__nav">
+      <a href="#sabores">Sabores</a><a href="#nutricion">Nutrición</a><a href="#tienda">Tienda</a><a href="#preguntas">Preguntas</a>
+      <button type="button" class="link" data-modal-open="privacidad">Aviso de privacidad</button>
+      <button type="button" class="link" data-modal-open="terminos">Términos de compra</button>
+    </nav>
+    <p class="footer__legal">© 2026 ZHORA Energy. Proyecto académico para el concurso WebCraft · UNIREM, Lic. en Diseño Gráfico. Marca y precios ficticios.</p>
+  </footer>
+
+  <button type="button" class="barra-compra" id="barra-compra" data-cart-open aria-controls="cart-drawer" inert>
+    <span class="barra-compra__icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+    </span>
+    <span class="barra-compra__info"><span id="barra-compra-cant">0 productos</span><strong id="barra-compra-total">$0.00</strong></span>
+    <span class="barra-compra__cta">Finalizar compra <span aria-hidden="true">→</span></span>
+  </button>
+
+  <div class="cart-overlay" id="cart-overlay" data-cart-close hidden></div>
+  <aside class="cart" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart__head">
+      <h2 id="cart-title">Tu carrito</h2>
+      <button type="button" class="cart__cerrar" data-cart-close aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart__body" data-lenis-prevent>
+      <div class="cart__vacio" id="cart-empty">
+        <p>Tu carrito está vacío.</p>
+        <a href="#tienda" class="btn btn--crema" data-cart-close>Ir a la tienda</a>
+      </div>
+      <ul class="cart__items" id="cart-items"></ul>
+      <div class="cart__resumen" id="cart-summary" hidden>
+        <div class="envio-meta">
+          <p id="cart-envio-hint"></p>
+          <div class="envio-meta__barra" id="cart-envio-bar"><span></span></div>
+        </div>
+        <form class="cupon" id="cupon-form" novalidate>
+          <label class="sr-only" for="cupon">Cupón</label>
+          <input id="cupon" name="cupon" placeholder="Cupón (ej. ZHORA10)" autocomplete="off">
+          <button type="submit" class="btn btn--mini btn--crema">Aplicar</button>
+          <small id="cupon-msg" role="status"></small>
+        </form>
+        <dl class="totales">
+          <div><dt>Subtotal</dt><dd id="cart-subtotal">$0.00</dd></div>
+          <div id="cart-descuento-row" hidden><dt>Descuento</dt><dd id="cart-descuento">-$0.00</dd></div>
+          <div><dt>Envío</dt><dd id="cart-envio">$0.00</dd></div>
+          <div class="totales__total"><dt>Total</dt><dd id="cart-total">$0.00</dd></div>
+        </dl>
+        <form class="checkout" id="checkout-form" novalidate>
+          <h3>Tus datos</h3>
+          <div class="campo">
+            <label for="f-nombre">Nombre completo</label>
+            <input id="f-nombre" name="nombre" aria-describedby="err-nombre" autocomplete="name" required>
+            <small class="error" id="err-nombre" data-error-for="nombre"></small>
+          </div>
+          <div class="campo">
+            <label for="f-tel">Teléfono (10 dígitos)</label>
+            <input id="f-tel" name="telefono" aria-describedby="err-telefono" type="tel" inputmode="numeric" autocomplete="tel-national" required>
+            <small class="error" id="err-telefono" data-error-for="telefono"></small>
+          </div>
+          <fieldset class="campo entrega">
+            <legend>Entrega</legend>
+            <label><input type="radio" name="entrega" value="envio" checked> Envío a domicilio</label>
+            <label><input type="radio" name="entrega" value="recoger"> Recoger en tienda</label>
+          </fieldset>
+          <div class="campo" id="campo-direccion">
+            <label for="f-dir">Dirección (calle, número, colonia, CP)</label>
+            <textarea id="f-dir" name="direccion" aria-describedby="err-direccion" rows="2" autocomplete="street-address"></textarea>
+            <small class="error" id="err-direccion" data-error-for="direccion"></small>
+          </div>
+          <div class="campo">
+            <label for="f-notas">Notas (opcional)</label>
+            <input id="f-notas" name="notas">
+          </div>
+          <button type="submit" class="btn btn--wa btn--full">Enviar pedido por WhatsApp</button>
+        </form>
+      </div>
+      <div class="cart__ok" id="checkout-ok" hidden tabindex="-1"></div>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="modal-privacidad" aria-labelledby="mp-t">
+    <h2 id="mp-t">Aviso de privacidad</h2>
+    <p>ZHORA Energy usa tu nombre, teléfono y dirección solo para entregar tu pedido. No guardamos tus datos en ningún servidor: tu carrito vive en tu navegador y el pedido se envía por WhatsApp. Tu correo del club solo se usa para enviarte novedades y puedes pedir que lo borremos cuando quieras.</p>
+    <form method="dialog"><button class="btn btn--crema">Entendido</button></form>
+  </dialog>
+  <dialog class="modal" id="modal-terminos" aria-labelledby="mt-t">
+    <h2 id="mt-t">Términos de compra</h2>
+    <p>Precios en pesos mexicanos con IVA incluido. El pedido se confirma por WhatsApp. Envío de 1 a 3 días hábiles. Cambios solo por producto dañado, avisando dentro de las 24 h siguientes a la entrega. Producto no recomendado para menores de edad.</p>
+    <form method="dialog"><button class="btn btn--crema">Entendido</button></form>
+  </dialog>
+
+  <p class="sr-only" id="cart-live" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status"></div>
+
+  <noscript><p class="noscript">Activa JavaScript para ver las latas en 3D y usar el carrito.</p></noscript>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/zhora.js" defer></script>
+</body>
+</html>
