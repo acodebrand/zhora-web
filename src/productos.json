@@ -1,0 +1,86 @@
+{
+  "moneda": "MXN",
+  "envio": {
+    "costo": 79,
+    "gratisDesde": 499
+  },
+  "cupones": {
+    "ZHORA10": 0.1
+  },
+  "presentaciones": [
+    {
+      "id": "lata",
+      "nombre": "Lata 355 ml",
+      "unidades": 1,
+      "precio": 35
+    },
+    {
+      "id": "pack4",
+      "nombre": "Pack 4 latas",
+      "unidades": 4,
+      "precio": 129,
+      "etiqueta": "Más vendido"
+    },
+    {
+      "id": "caja12",
+      "nombre": "Caja 12 latas",
+      "unidades": 12,
+      "precio": 359,
+      "etiqueta": "Mejor precio"
+    }
+  ],
+  "sabores": [
+    {
+      "id": "fresa",
+      "nombre": "Fresa",
+      "japones": "イチゴ",
+      "lema": "Dulce, pero con golpe.",
+      "descripcion": "Fresa madura con un final ácido que te despierta. La favorita para el after de clases.",
+      "color": "#ff6fae",
+      "oscuro": "#8a0f4c",
+      "acento": "#8fe3a8",
+      "textura": "assets/img/latas/fresa.webp",
+      "mini": "assets/img/latas/fresa-mini.webp",
+      "personaje": "La dulce"
+    },
+    {
+      "id": "kiwi",
+      "nombre": "Kiwi",
+      "japones": "キウイ",
+      "lema": "Verde, fresco y sin frenos.",
+      "descripcion": "Kiwi ácido con toque cítrico. Refresca como si fuera la primera lata del día.",
+      "color": "#8fd96f",
+      "oscuro": "#24521f",
+      "acento": "#3a2a1f",
+      "textura": "assets/img/latas/kiwi.webp",
+      "mini": "assets/img/latas/kiwi-mini.webp",
+      "personaje": "La fresca"
+    },
+    {
+      "id": "cereza",
+      "nombre": "Cereza",
+      "japones": "チェリー",
+      "lema": "Intensa desde el primer trago.",
+      "descripcion": "Cereza roja, profunda y burbujeante. Para las noches de entrega y los finales de semestre.",
+      "color": "#ff5466",
+      "oscuro": "#7d0a1f",
+      "acento": "#a5e889",
+      "textura": "assets/img/latas/cereza.webp",
+      "mini": "assets/img/latas/cereza-mini.webp",
+      "personaje": "La intensa"
+    },
+    {
+      "id": "pina",
+      "nombre": "Piña",
+      "japones": "パイナップル",
+      "lema": "Tropical. Brillante. Imparable.",
+      "descripcion": "Piña dorada con un toque de limón. Sabe a vacaciones, pega como lunes.",
+      "color": "#ffd84a",
+      "oscuro": "#8a5a00",
+      "acento": "#7fcf4a",
+      "textura": "assets/img/latas/pina.webp",
+      "mini": "assets/img/latas/pina-mini.webp",
+      "personaje": "La alegre"
+    }
+  ]
+}
