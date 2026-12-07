@@ -16,6 +16,8 @@ export function armarPagina(datos, escena, sonido) {
   const gsap = window.gsap;
   const ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
+  ST.config({ ignoreMobileResize: true });
+  const esMovil = matchMedia('(max-width: 820px)').matches;
 
   let lenis = null;
   if (!reducir && window.Lenis) {
@@ -24,7 +26,7 @@ export function armarPagina(datos, escena, sonido) {
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     new MutationObserver(() => {
-      if (raiz.classList.contains('cart-abierto')) lenis.stop(); else lenis.start();
+      if (raiz.classList.contains('cart-abierto') || raiz.classList.contains('menu-abierto')) lenis.stop(); else lenis.start();
     }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
   }
   const irA = (destino) => {
@@ -91,12 +93,16 @@ export function armarPagina(datos, escena, sonido) {
   });
   function cerrarMenu() {
     nav.classList.remove('is-open');
+    raiz.classList.remove('menu-abierto');
     btnMenu.setAttribute('aria-expanded', 'false');
   }
   btnMenu.addEventListener('click', () => {
     const abierto = nav.classList.toggle('is-open');
+    raiz.classList.toggle('menu-abierto', abierto);
     btnMenu.setAttribute('aria-expanded', String(abierto));
   });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { cerrarMenu(); btnMenu.focus(); } });
+  matchMedia('(max-width: 820px)').addEventListener('change', cerrarMenu);
 
   const dots = $('#dots');
   dots.innerHTML = sabores.map((s, i) =>
@@ -347,7 +353,7 @@ export function armarPagina(datos, escena, sonido) {
     onUpdate: (st) => { if (escena) escena.estado.historia = st.progress; raiz.style.setProperty('--hero-sale', st.progress); }
   });
   ST.create({
-    trigger: '.historia__pin', start: 'top top', end: () => `+=${innerHeight * 2.4}`, pin: true, scrub: true,
+    trigger: '.historia__pin', start: 'top top', end: () => `+=${innerHeight * (esMovil ? 1.8 : 2.4)}`, pin: true, scrub: true,
     onUpdate: (st) => {
       if (escena) escena.estado.giroHistoria = st.progress * Math.PI * 3;
       pasoActivo(Math.min(2, Math.floor(st.progress * 3)));

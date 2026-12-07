@@ -11,22 +11,22 @@ const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const suave = (t) => t * t * (3 - 2 * t);
 const envolver = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-function crearGeometrias() {
+function crearGeometrias(lados) {
   const h = ALTO_ETIQUETA / 2;
-  const cuerpo = new THREE.CylinderGeometry(R_LATA, R_LATA, ALTO_ETIQUETA, 96, 1, true);
+  const cuerpo = new THREE.CylinderGeometry(R_LATA, R_LATA, ALTO_ETIQUETA, lados, 1, true);
 
   const arriba = [
     [R_LATA, h], [0.495, h + 0.03], [0.47, h + 0.08], [0.44, h + 0.115],
     [0.445, h + 0.13], [0.45, h + 0.145], [0.44, h + 0.155], [0.425, h + 0.15],
     [0.42, h + 0.125], [0.30, h + 0.12], [0.0, h + 0.118]
   ].map(([x, y]) => new THREE.Vector2(x, y)).reverse();
-  const tapa = new THREE.LatheGeometry(arriba, 96);
+  const tapa = new THREE.LatheGeometry(arriba, lados);
 
   const abajo = [
     [0.0, -h - 0.07], [0.30, -h - 0.08], [0.38, -h - 0.10], [0.40, -h - 0.115],
     [0.44, -h - 0.10], [0.48, -h - 0.05], [R_LATA, -h]
   ].map(([x, y]) => new THREE.Vector2(x, y));
-  const fondo = new THREE.LatheGeometry(abajo, 96);
+  const fondo = new THREE.LatheGeometry(abajo, lados);
 
   const pestana = new THREE.TorusGeometry(0.085, 0.022, 10, 32);
   pestana.scale(1, 1.4, 0.35);
@@ -72,9 +72,10 @@ function texturaBrillo() {
 
 export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ligero = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: ligero ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -96,7 +97,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   gestor.onProgress = (_url, cargadas, total) => alProgreso(cargadas / total);
   const listo = new Promise((ok) => { gestor.onLoad = ok; gestor.onError = (url) => console.warn('No cargó', url); });
   const cargador = new THREE.TextureLoader(gestor);
-  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), ligero ? 4 : 16);
 
   const materiales = sabores.map((s) => {
     const tex = cargador.load(s.textura);
@@ -104,6 +105,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
     tex.wrapS = THREE.RepeatWrapping;
     tex.anisotropy = maxAniso;
     tex.offset.x = 0.43;
+    if (ligero) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.28 });
     return new THREE.MeshPhysicalMaterial({
       map: tex, roughness: 0.32, metalness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.18
     });
@@ -111,7 +113,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   const metal = new THREE.MeshStandardMaterial({ color: 0xdfe3e8, metalness: 1, roughness: 0.22, side: THREE.DoubleSide });
 
   const bocaMat = new THREE.MeshStandardMaterial({ color: 0x8d939a, metalness: 1, roughness: 0.4 });
-  const geo = crearGeometrias();
+  const geo = crearGeometrias(ligero ? 48 : 96);
   const latas = [];
   for (let i = 0; i < TOTAL_LATAS; i++) {
     const sabor = i % sabores.length;
@@ -143,13 +145,17 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
     raton: new THREE.Vector2(), ratonSuave: new THREE.Vector2(),
     arrastre: 0, arrastreVel: 0,
     visible: true,
+    perdido: false,
     colorContraluz: new THREE.Color(0xff6fae)
   };
 
-  let ancho = 1, alto = 1, movil = false, ajusteY = 0;
+  let ancho = 0, alto = 0, movil = false, ajusteY = 0;
   function redimensionar() {
-    ancho = canvas.clientWidth || innerWidth;
-    alto = canvas.clientHeight || innerHeight;
+    const w = canvas.clientWidth || innerWidth;
+    const hh = canvas.clientHeight || innerHeight;
+    if (w === ancho && Math.abs(hh - alto) < 2) return;
+    ancho = w;
+    alto = hh;
     movil = ancho / alto < 0.8;
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
@@ -159,25 +165,31 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   }
   redimensionar();
   addEventListener('resize', redimensionar);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); estado.perdido = true; });
+  canvas.addEventListener('webglcontextrestored', () => { estado.perdido = false; ancho = 0; redimensionar(); });
 
   const rayo = new THREE.Raycaster();
   let alClicLata = () => {};
   let presionado = null;
 
   addEventListener('pointermove', (e) => {
-    estado.raton.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    if (!e.isPrimary) return;
+    if (e.pointerType === 'mouse') estado.raton.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     if (presionado && estado.historia < 0.5) {
       const dx = e.clientX - presionado.x;
+      const dy = e.clientY - presionado.y;
       presionado.x = e.clientX;
-      presionado.movio += Math.abs(dx);
-      estado.arrastreVel = dx * 0.012;
+      presionado.y = e.clientY;
+      presionado.movio += Math.abs(dx) + Math.abs(dy);
+      if (Math.abs(dx) > Math.abs(dy)) estado.arrastreVel = dx * 0.012;
     }
   }, { passive: true });
+  addEventListener('pointercancel', () => { presionado = null; });
 
   const zonaHero = document.getElementById('inicio');
   zonaHero.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a,button')) return;
-    presionado = { x: e.clientX, movio: 0 };
+    if (!e.isPrimary || e.target.closest('a,button')) return;
+    presionado = { x: e.clientX, y: e.clientY, movio: 0 };
   });
   addEventListener('pointerup', (e) => {
     if (!presionado) return;
@@ -198,7 +210,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
 
   function poseCarrusel(lata, t, out) {
     const d = lata.userData;
-    const R = movil ? 2.3 : 4.4;
+    const R = movil ? 2.1 : 4.4;
     const a = envolver((d.indice - estado.anillo) * PASO);
     const cerca = clamp01(1 - Math.abs(a) / PASO);
     const flotar = reducir ? 0 : Math.sin(t * 1.1 + d.fase) * 0.08;
@@ -208,7 +220,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
       -a * 0.55 + d.giroExtra + (reducir ? 0 : Math.sin(t * 0.5 + d.fase) * 0.15),
       lerp(d.inclinacion, 0.1, cerca)
     );
-    out.s = (movil ? 0.95 : 0.85) + cerca * (movil ? 0.45 : 0.45);
+    out.s = (movil ? 0.78 : 0.85) + cerca * (movil ? 0.38 : 0.45);
     return cerca;
   }
 
@@ -229,6 +241,13 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   function poseDesfile(lata, t, out) {
     const d = lata.userData;
     const u = d.indice / (TOTAL_LATAS - 1) - 0.5;
+    if (movil) {
+      const subir = (estado.desfile - 0.5) * 11;
+      out.p.set(u * 2.6 + Math.sin(t * 0.8 + d.fase) * 0.08, -u * 10 + subir - 1, -Math.abs(u) * 1.2);
+      out.r.set(0.15, estado.desfile * 6 + d.indice * 0.5, -0.32);
+      out.s = 0.78;
+      return;
+    }
     const corrimiento = (0.5 - estado.desfile) * (movil ? 6 : 9);
     out.p.set(u * (movil ? 7 : 12) + corrimiento, u * 2.6 - 0.2, -Math.abs(u) * 2.5);
     out.r.set(0.15, estado.desfile * 7 + d.indice * 0.5, -0.45);
@@ -241,7 +260,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
     reloj.update();
     const dt = Math.min(reloj.getDelta(), 0.05);
     const t = reloj.getElapsed();
-    if (!estado.visible) return;
+    if (!estado.visible || estado.perdido) return;
 
     const k = reducir ? 1 : 1 - Math.pow(0.0015, dt);
     estado.anillo = lerp(estado.anillo, estado.anilloMeta, k);
