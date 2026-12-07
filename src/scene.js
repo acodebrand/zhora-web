@@ -72,10 +72,9 @@ function texturaBrillo() {
 
 export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ligero = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: ligero ? 'default' : 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -97,7 +96,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   gestor.onProgress = (_url, cargadas, total) => alProgreso(cargadas / total);
   const listo = new Promise((ok) => { gestor.onLoad = ok; gestor.onError = (url) => console.warn('No cargó', url); });
   const cargador = new THREE.TextureLoader(gestor);
-  const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), ligero ? 4 : 16);
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   const materiales = sabores.map((s) => {
     const tex = cargador.load(s.textura);
@@ -105,7 +104,6 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
     tex.wrapS = THREE.RepeatWrapping;
     tex.anisotropy = maxAniso;
     tex.offset.x = 0.43;
-    if (ligero) return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.28 });
     return new THREE.MeshPhysicalMaterial({
       map: tex, roughness: 0.32, metalness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.18
     });
@@ -113,7 +111,7 @@ export function crearEscena(canvas, sabores, alProgreso = () => {}) {
   const metal = new THREE.MeshStandardMaterial({ color: 0xdfe3e8, metalness: 1, roughness: 0.22, side: THREE.DoubleSide });
 
   const bocaMat = new THREE.MeshStandardMaterial({ color: 0x8d939a, metalness: 1, roughness: 0.4 });
-  const geo = crearGeometrias(ligero ? 48 : 96);
+  const geo = crearGeometrias(96);
   const latas = [];
   for (let i = 0; i < TOTAL_LATAS; i++) {
     const sabor = i % sabores.length;

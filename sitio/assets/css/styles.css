@@ -406,7 +406,6 @@ html.sin-3d .hero__ui::before { content: ''; }
   .historia__pin { align-items: flex-end; padding-bottom: 8vh; padding-bottom: 8svh; }
   .desfile { height: 130vh; height: 130svh; padding-bottom: 8svh; }
   .desfile__txt { font-size: 56px; }
-  .fondo__brillo { mix-blend-mode: normal; opacity: .35; }
   .hero { touch-action: pan-y; }
   .paso { max-width: none; left: 20px; right: 20px; bottom: 7vh; text-align: center; background: color-mix(in srgb, var(--negro) 45%, transparent); backdrop-filter: blur(6px); padding: 16px; border-radius: 20px; }
   .paso__num { font-size: 72px; }
